@@ -1,0 +1,46 @@
+# Builds the site from locales/, data/ and content/ and publishes dist/ to GitHub Pages.
+# Repository setting needed once: Settings > Pages > Source = "GitHub Actions".
+# Optional repository variables: SITE_BASE (another address), NOINDEX=1 (preview, keep out of search).
+name: Build and publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      SITE_BASE: ${{ vars.SITE_BASE || 'https://mulanbath.com' }}
+      NOINDEX: ${{ vars.NOINDEX }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0        # last-modified dates come from git history
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python -I build/build.py
+      - name: Check the built site
+        run: |
+          python -I build/check_site.py dist --definition "$(python -I -c "import json;print(json.load(open('data/brand.json',encoding='utf-8'))['one_line_en'])")"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          include-hidden-files: true    # .well-known/security.txt
+      - uses: actions/deploy-pages@v5
+        id: deployment

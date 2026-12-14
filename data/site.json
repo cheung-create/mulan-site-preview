@@ -1,0 +1,35 @@
+{
+  "languages": [
+    {"code": "zh", "hreflang": "zh-CN", "label": "简体中文", "short": "简", "og_locale": "zh_CN", "index": true},
+    {"code": "en", "hreflang": "en", "label": "English", "short": "EN", "og_locale": "en_US", "index": true},
+    {"code": "zh-tw", "hreflang": "zh-TW", "label": "繁體中文", "short": "繁", "og_locale": "zh_TW", "index": true},
+    {"code": "ja", "hreflang": "ja", "label": "日本語", "short": "JA", "og_locale": "ja_JP", "index": true},
+    {"code": "ko", "hreflang": "ko", "label": "한국어", "short": "KO", "og_locale": "ko_KR", "index": true},
+    {"code": "th", "hreflang": "th", "label": "ไทย", "short": "TH", "og_locale": "th_TH", "index": true},
+    {"code": "vi", "hreflang": "vi", "label": "Tiếng Việt", "short": "VI", "og_locale": "vi_VN", "index": true},
+    {"code": "id", "hreflang": "id", "label": "Bahasa Indonesia", "short": "ID", "og_locale": "id_ID", "index": true},
+    {"code": "ms", "hreflang": "ms", "label": "Bahasa Melayu", "short": "MS", "og_locale": "ms_MY", "index": true},
+    {"code": "hi", "hreflang": "hi", "label": "हिन्दी", "short": "HI", "og_locale": "hi_IN", "index": true},
+    {"code": "fil", "hreflang": "tl", "label": "Filipino", "short": "FIL", "og_locale": "fil_PH", "index": true},
+    {"code": "es", "hreflang": "es", "label": "Español", "short": "ES", "og_locale": "es_ES", "index": true},
+    {"code": "fr", "hreflang": "fr", "label": "Français", "short": "FR", "og_locale": "fr_FR", "index": true},
+    {"code": "de", "hreflang": "de", "label": "Deutsch", "short": "DE", "og_locale": "de_DE", "index": true},
+    {"code": "pt", "hreflang": "pt", "label": "Português", "short": "PT", "og_locale": "pt_BR", "index": true},
+    {"code": "ar", "hreflang": "ar", "label": "العربية", "short": "AR", "og_locale": "ar_AR", "index": true, "rtl": true},
+    {"code": "ru", "hreflang": "ru", "label": "Русский", "short": "RU", "og_locale": "ru_RU", "index": true}
+  ],
+  "products": [
+    {"slug": "smart-bathroom-package", "group": "space", "img": "package.jpg"},
+    {"slug": "seating-shower", "group": "bathing", "img": "seating-shower.jpg"},
+    {"slug": "split-shower", "group": "bathing", "img": "split-shower.jpg"},
+    {"slug": "rise-assist-stand", "group": "toilet", "img": "rise-assist.jpg"},
+    {"slug": "shower-chair", "group": "bathing", "img": "shower-chair.jpg"},
+    {"slug": "folding-stool", "group": "bathing", "img": "folding-stool.jpg"},
+    {"slug": "grab-bars", "group": "support", "img": "l-armrest.jpg"},
+    {"slug": "smart-bathroom-cabinet", "group": "storage", "img": "cabinet.jpg"}
+  ],
+  "pillars": ["safety", "projects", "sourcing"],
+  "groups": ["space", "bathing", "toilet", "support", "storage"],
+  "home_why_products": ["seating-shower", "smart-bathroom-package", "rise-assist-stand"],
+  "home_buyer_products": ["grab-bars", "seating-shower", "smart-bathroom-package"]
+}
