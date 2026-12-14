@@ -1,0 +1,9 @@
+/* TEAM */
+Company: Foshan Mulan Zhijia Building Materials Co., Ltd.
+Location: Foshan, Guangdong, China
+Built by: ToucHigh (touchigh.ai)
+
+/* SITE */
+Last update: 2026-11-04
+Languages: 简体中文, English, 繁體中文, 日本語, 한국어, ไทย, Tiếng Việt, Bahasa Indonesia, Bahasa Melayu, हिन्दी, Filipino, Español, Français, Deutsch, Português, العربية, Русский
+Standards: HTML5, schema.org JSON-LD, llms.txt
