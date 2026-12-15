@@ -57,7 +57,10 @@ def fix_links(body, frm):
     return re.sub(r'href="(/[^"]*)"', lambda m: f'href="{rel(frm, m.group(1).lstrip("/"))}"', body)
 
 # ---------- shared chunks ----------
-WORDMARK = '<span class="wm">沐岚 <b>MU LAN</b></span>'
+def logo(path, white=False):   # the client's own logo file, never typed text
+    f = "assets/logo-white.png" if white else "assets/logo.png"
+    w, h = img_size(f)
+    return f'<img class="logo" src="{rel(path, f)}" width="{w}" height="{h}" alt="沐岚 MU LAN">'
 
 def head(lang, path, title, desc, alt_path, og_img, ld, ogtype="website", kind=None):
     hl = ""
@@ -90,7 +93,7 @@ def head(lang, path, title, desc, alt_path, og_img, ld, ogtype="website", kind=N
 <meta name="twitter:description" content="{E(desc)}">
 <meta name="twitter:image" content="{url(og_img)}">
 <meta name="theme-color" content="#1F4E7A">
-<link rel="icon" href="{rel(path, 'favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="{rel(path, 'assets/favicon.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{rel(path, 'assets/icon-192.png')}">
 <link rel="manifest" href="{rel(path, 'site.webmanifest')}">
 <link rel="alternate" type="application/rss+xml" title="MULAN blog" href="{rel(path, 'blog/feed.xml')}">
@@ -111,7 +114,7 @@ def header(lang, path, alt_path):
     return f"""<body>
 <a class="skip" href="#main">{u['skip']}</a>
 <header class="nav" role="banner"><div class="wrap navin">
-<a class="brand" href="{rel(path, p)}" aria-label="MULAN home">{WORDMARK}</a>
+<a class="brand" href="{rel(path, p)}" aria-label="MULAN home">{logo(path)}</a>
 <nav aria-label="Main"><ul>
 <li><a href="{rel(path, p)}#products">{u['nav_products']}</a></li>
 <li><a href="{rel(path, p + 'blog/')}">{u['nav_blog']}</a></li>
@@ -129,7 +132,7 @@ def footer(lang, path):
     prods = "".join(f'<li><a href="{rel(path, p + "products/" + x["slug"] + "/")}">{E(pname(x, lang))}</a></li>' for x in PRODUCTS)
     addr, legal = address_of(lang), legal_of(lang)
     return f"""<footer class="foot" role="contentinfo"><div class="wrap fgrid">
-<div><a class="brand light" href="{rel(path, p)}">{WORDMARK}</a><p>{u['footer_tag']}</p>
+<div><a class="brand light" href="{rel(path, p)}" aria-label="MULAN home">{logo(path, True)}</a><p>{u['footer_tag']}</p>
 <address>{E(legal)}<br>{E(addr)}<br>WhatsApp <a href="{wa(u['wa_home'])}" rel="noopener">{BRAND['whatsapp']}</a><br>{u['xhs']}: {BRAND['xiaohongshu']['name']} · {BRAND['xiaohongshu']['id']}</address></div>
 <div><h2>{u['all_apps']}</h2><ul>{prods}</ul></div>
 <div><h2>{u['nav_blog']}</h2><ul><li><a href="{rel(path, p + 'blog/')}">{u['blog_all']}</a></li><li><a href="{rel(path, p + 'about/')}">{u['nav_about']}</a></li><li><a href="{rel(path, 'llms.txt')}">llms.txt</a></li><li><a href="{rel(path, 'sitemap.xml')}">Sitemap</a></li></ul></div>
@@ -202,7 +205,8 @@ def og(out, title, eyebrow, img=None):
         src = Image.open(img).convert("RGB"); src.thumbnail((470, 560))
         panel = Image.new("RGB", (500, H), "#FFFFFF"); panel.paste(src, ((500 - src.width) // 2, (H - src.height) // 2)); im.paste(panel, (W - 500, 0))
     tw = 600 if img else 1060
-    d.text((64, 56), "沐岚", font=font(F_R, 34), fill="#12263D"); d.text((150, 58), "M U  L A N", font=font(F_B, 30), fill="#12263D")
+    mark = Image.open(os.path.join(ROOT, "assets/logo.png")).convert("RGBA")
+    mark = mark.resize((round(mark.width * 58 / mark.height), 58)); im.paste(mark, (62, 44), mark)
     d.text((64, 150), eyebrow.upper(), font=font(F_B, 24), fill="#5F88B0")
     size = 58
     while size > 30:
@@ -446,12 +450,6 @@ def text_files():
     json.dump({"name": "MULAN 沐岚", "short_name": "MULAN", "start_url": "./", "display": "standalone", "background_color": "#FBFCFD", "theme_color": "#1F4E7A",
                "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]},
               open(os.path.join(OUT, "site.webmanifest"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    open(os.path.join(OUT, "favicon.svg"), "w", encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1F4E7A"/><text x="16" y="22" font-family="Segoe UI,Arial" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">M</text></svg>')
-    for s in (192, 512):
-        if os.path.exists(os.path.join(OUT, f"assets/icon-{s}.png")): continue
-        im = Image.new("RGB", (s, s), "#1F4E7A"); d = ImageDraw.Draw(im); f = font(F_B, int(s * 0.55))
-        d.text((s / 2, s / 2), "M", font=f, fill="white", anchor="mm"); im.save(os.path.join(OUT, f"assets/icon-{s}.png"))
-    shutil.copy(os.path.join(OUT, "assets/icon-192.png"), os.path.join(OUT, "assets/favicon.png"))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | MULAN</title><style>body{{font-family:Segoe UI,Arial,sans-serif;background:#EEF3F7;color:#12263D;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:16px}}a{{color:#fff;background:#1F4E7A;padding:12px 22px;border-radius:999px;text-decoration:none}}</style></head><body><main><h1>Page not found</h1><p>The page you are looking for has moved.</p><p><a href="{BASE}/">Go to the home page</a></p></main></body></html>')
 

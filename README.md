@@ -59,7 +59,7 @@ Share images and icons in `assets/` are source files: the build draws only the o
 ## Open items (client / admin)
 
 - Custom domain: on the project path `touchigh.github.io/mulan/`, crawlers look for `robots.txt`, `llms.txt` and `security.txt` at `touchigh.github.io/`, not here. Moving to MULAN's own domain fixes this: rebuild with `SITE_BASE=https://<domain>` and add a `CNAME` file. Then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
-- Original logo file (the site uses a text wordmark placeholder).
+- Vector (SVG/AI) logo file (the site uses the client's PNG logo, `assets/logo.png` and `assets/logo-white.png`).
 - Public prices: the manual lists RMB prices, but the site quotes B2B on request until the client confirms.
 - Automatic shower machine: catalogue photos show a third-party product name; confirm it is MULAN's own before adding it.
 - Folding stool load: the manual says 250 kg in English, "250克" in Chinese and "500 pounds" on the image; the site uses 250 kg. Confirm.
