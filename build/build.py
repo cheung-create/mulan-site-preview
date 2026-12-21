@@ -133,7 +133,7 @@ def footer(lang, path):
     addr, legal = address_of(lang), legal_of(lang)
     return f"""<footer class="foot" role="contentinfo"><div class="wrap fgrid">
 <div><a class="brand light" href="{rel(path, p)}" aria-label="MULAN home">{logo(path, True)}</a><p>{u['footer_tag']}</p>
-<address>{E(legal)}<br>{E(addr)}<br>WhatsApp <a href="{wa(u['wa_home'])}" rel="noopener">{BRAND['whatsapp']}</a><br>{u['xhs']}: {BRAND['xiaohongshu']['name']} · {BRAND['xiaohongshu']['id']}</address></div>
+<address>{E(legal)}<br>{E(addr)}<br>WhatsApp <a href="{wa(u['wa_home'])}" rel="noopener">{BRAND['whatsapp']}</a><br>{u['xhs']}: {BRAND['xiaohongshu']['name']} · {BRAND['xiaohongshu']['id']}<br>Facebook: <a href="{BRAND['social'][0]}" rel="noopener me">MULAN</a></address></div>
 <div><h2>{u['all_apps']}</h2><ul>{prods}</ul></div>
 <div><h2>{u['nav_blog']}</h2><ul><li><a href="{rel(path, p + 'blog/')}">{u['blog_all']}</a></li><li><a href="{rel(path, p + 'about/')}">{u['nav_about']}</a></li><li><a href="{rel(path, 'llms.txt')}">llms.txt</a></li><li><a href="{rel(path, 'sitemap.xml')}">Sitemap</a></li></ul></div>
 <div><h2>{u['nav_about']}</h2><ul><li>{E(MARKETS[lang])}</li></ul></div>
@@ -156,6 +156,7 @@ def faq_html(faq, h, hid="faq"):
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{BASE}/#org", "name": "MULAN", "alternateName": "沐岚",
        "legalName": BRAND["legal_name"], "url": f"{BASE}/", "logo": f"{BASE}/assets/icon-512.png", "description": BRAND["one_line_en"],
        "slogan": BRAND["concept_en"],
+       "sameAs": BRAND["social"],
        "address": {"@type": "PostalAddress", **BRAND["address"]},
        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": BRAND["whatsapp"], "url": wa(UI["en"]["wa_home"]),
                         "availableLanguage": ["English", "Chinese"], "areaServed": ["Middle East", "West Asia", "JP"]},
@@ -373,7 +374,7 @@ def about(lang):
     body = f"""<main id="main"><section class="phero"><div class="wrap narrow">{crumbs_html(items, path)}<h1 class="pageh">{u['about_h1']}</h1></div></section>
 <section class="sec"><div class="wrap narrow prose">{paras}
 <h2>{u['address_h']}</h2><address>{E(legal)}<br>{E(addr)}</address>
-<p>WhatsApp: <a href="{wa(u['wa_home'])}" rel="noopener">{BRAND['whatsapp']}</a></p><p>{u['xhs']}: {BRAND['xiaohongshu']['name']} · {BRAND['xiaohongshu']['id']}</p></div></section>{contact_band(lang)}</main>"""
+<p>WhatsApp: <a href="{wa(u['wa_home'])}" rel="noopener">{BRAND['whatsapp']}</a></p><p>{u['xhs']}: {BRAND['xiaohongshu']['name']} · {BRAND['xiaohongshu']['id']}</p><p>Facebook: <a href="{BRAND['social'][0]}" rel="noopener me">MULAN</a></p></div></section>{contact_band(lang)}</main>"""
     write(path, head(lang, path, u["about_title"], u["about_desc"], alt, f"assets/og/about-{og_lang(lang)}.jpg", [org(lang), ap, crumbs_ld(items)]) + header(lang, path, alt) + body + footer(lang, path))
     if lang in ("en", "zh"): og(os.path.join(OUT, f"assets/og/about-{lang}.jpg"), u["about_h1"], "Foshan · 佛山", os.path.join(ROOT, "assets/img/products/package.jpg"))
 
@@ -434,7 +435,7 @@ def text_files():
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
     Fl = ["# MULAN 沐岚 — full brief for language models", f"Last updated: {LATEST}", "", "## Definition", BRAND["one_line_en"], "", BRAND["one_line_zh"], "",
           UI["en"]["answer_more"], "", "## Company", f"- Legal name: {BRAND['legal_name']} ({BRAND['legal_name_zh']})", f"- Marketing center: {BRAND['address_en']}",
-          f"- Design concept: {BRAND['concept_en']} ({BRAND['concept_zh']})", f"- Markets: {BRAND['markets_en']}", f"- Buyers: {', '.join(BRAND['buyers_en'])}", f"- Contact: WhatsApp {BRAND['whatsapp']}; Xiaohongshu (小红书) {BRAND['xiaohongshu']['name']} · {BRAND['xiaohongshu']['id']}", f"- Buyers served: {'; '.join(a for a, b, s in BUYERS['en']['items'])}",
+          f"- Design concept: {BRAND['concept_en']} ({BRAND['concept_zh']})", f"- Markets: {BRAND['markets_en']}", f"- Buyers: {', '.join(BRAND['buyers_en'])}", f"- Contact: WhatsApp {BRAND['whatsapp']}; Xiaohongshu (小红书) {BRAND['xiaohongshu']['name']} · {BRAND['xiaohongshu']['id']}; Facebook {BRAND['social'][0]}", f"- Buyers served: {'; '.join(a for a, b, s in BUYERS['en']['items'])}",
           f"- Pricing: {BRAND['price_note']}", f"- Source of all product figures: {BRAND['source']}", ""]
     for x in PRODUCTS:
         Fl += [f"## {x['name']} ({x['name_zh']})", f"URL: {url(page_path('product','en',x['slug']))}", x["en"]["answer"], "", "Features:"] + [f"- {a}: {b}" for a, b in x["en"]["features"]] + \
