@@ -133,8 +133,6 @@
   "product.smart-bathroom-package.features.8.text": "Der Waschtischschrank ist mit dem Rollstuhl unterfahrbar.",
   "product.smart-bathroom-package.proof.1.label": "Gestaltungskonzept",
   "product.smart-bathroom-package.proof.1.value": "Aufgebaut auf der Leitidee „Seniorenpflege der Zukunft, smartes Wohnen“.",
-  "product.smart-bathroom-package.proof.2.label": "8 Teile, ein Plan",
-  "product.smart-bathroom-package.proof.2.value": "Gemeinsam im Produkthandbuch 2025 aufgeführt.",
   "product.smart-bathroom-package.faq.1.q": "Was umfasst das altersgerechte Smartbad-Paket?",
   "product.smart-bathroom-package.faq.1.a": "Es umfasst einen Präsenzmelder, warme altersgerechte Beleuchtung, einen smarten Badheizer, rutschfeste Sicherheitshandläufe, einen SOS-Notrufknopf, eine Sitzdusche, eine Smart-Toilette mit Aufstehhilfe und einen smarten Badschrank, den man mit dem Rollstuhl unterfahren kann. MULAN plant all dies als ein Bad und nicht als einzelne Anschaffungen.",
   "product.smart-bathroom-package.faq.2.q": "Für wen ist das Paket gedacht?",
@@ -382,5 +380,11 @@
   "product.smart-bathroom-cabinet.faq.3.q": "Kann ich den Schrank einzeln kaufen?",
   "product.smart-bathroom-cabinet.faq.3.a": "Fragen Sie MULAN auf WhatsApp unter +86 136 6003 9128. Der Schrank ist Teil des altersgerechten Smartbad-Pakets und wird auch für Projekte angeboten.",
   "brand.one_line": "MULAN (沐岚) ist eine Fabrik in Foshan, die altersgerechte Badprodukte – von Sitzduschen über Aufstehhilfen bis zu Haltegriffen – für Distributoren, OEM-Marken und Betreiber in der Seniorenpflege herstellt.",
-  "brand.markets": "Liefert in den Nahen Osten und nach Westasien; neuer Schwerpunkt ist Japan."
+  "brand.markets": "Liefert in den Nahen Osten und nach Westasien; neuer Schwerpunkt ist Japan.",
+  "product.seating-shower.faq.5.q": "Aus welchem Material besteht die Sitzdusche?",
+  "product.seating-shower.faq.5.a": "Sitz und Rückenlehne bestehen aus ABS, der Rahmen aus Edelstahl mit einigen Kupferteilen.",
+  "product.split-shower.faq.5.q": "Welche Maße hat die geteilte Dusche?",
+  "product.split-shower.faq.5.a": "Der Außenkarton misst 82 × 70 × 18 cm.",
+  "product.folding-stool.faq.5.q": "Aus welchem Material besteht der Klapphocker?",
+  "product.folding-stool.faq.5.a": "Er besteht aus ABS und Edelstahl."
 }

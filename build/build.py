@@ -137,7 +137,7 @@ def footer(lang, path):
 <div><h2>{u['all_apps']}</h2><ul>{prods}</ul></div>
 <div><h2>{u['nav_blog']}</h2><ul><li><a href="{rel(path, p + 'blog/')}">{u['blog_all']}</a></li><li><a href="{rel(path, p + 'about/')}">{u['nav_about']}</a></li><li><a href="{rel(path, 'llms.txt')}">llms.txt</a></li><li><a href="{rel(path, 'sitemap.xml')}">Sitemap</a></li></ul></div>
 <div><h2>{u['nav_about']}</h2><ul><li>{E(MARKETS[lang])}</li></ul></div>
-</div><div class="wrap fine"><p>{u['disc']}</p><p>© 2026 {E(legal)}</p></div></footer>
+</div><div class="wrap fine"><p>© 2026 {E(legal)}</p></div></footer>
 </body></html>"""
 
 def crumbs_ld(items):
@@ -267,7 +267,7 @@ def home(lang):
 <div class="heroimg"><img src="{rel(path, 'assets/img/products/seating-shower-scene.jpg')}" width="{hw}" height="{hh}" alt="{E(pname(PBY['seating-shower'], lang))}" fetchpriority="high"></div>
 </div></div></section>
 <section class="sec answer" id="answer-box" aria-label="{u['answer_label']}"><div class="wrap narrow"><p class="eyebrow dark">{u['answer_label']}</p><p class="lead">{E(ONE[lang])}</p><p>{u['answer_more']}</p></div></section>
-<section class="sec" aria-labelledby="figs-h"><div class="wrap"><h2 id="figs-h" class="center">{u['proof_h']}</h2><ul class="figs">{figs_h}</ul><p class="note center">{SRC[lang]}.</p></div></section>
+<section class="sec" aria-labelledby="figs-h"><div class="wrap"><h2 id="figs-h" class="center">{u['proof_h']}</h2><ul class="figs">{figs_h}</ul></div></section>
 <section class="sec tint" id="products" aria-labelledby="apps-h"><div class="wrap"><h2 id="apps-h" class="center">{u['apps_h']}</h2><p class="center sub2">{u['apps_sub']}</p><ul class="grid g4">{cards}</ul></div></section>
 <section class="sec" aria-labelledby="why-h"><div class="wrap"><h2 id="why-h" class="center">{u['why_h']}</h2><ul class="grid g3">{why}</ul></div></section>
 {buyers}
@@ -300,7 +300,7 @@ def product(x, lang):
 <section class="sec answer" id="answer-box" aria-label="{u['answer_label']}"><div class="wrap narrow"><p class="eyebrow dark">{u['answer_label']}</p><p class="lead">{E(c['answer'])}</p></div></section>
 <section class="sec"><div class="wrap two"><div><h2>{u['who_h']}</h2><ul class="ticks">{who}</ul></div><div><h2>{u['problems_h']}</h2><ul class="ticks red">{prob}</ul></div></div></section>
 <section class="sec tint"><div class="wrap"><h2 class="center">{u['features_h']}</h2><ul class="grid g3">{feats}</ul></div></section>
-<section class="sec"><div class="wrap"><h2 class="center">{u['proof2_h']}</h2><ul class="specs">{specs}</ul><p class="note center">{u['source']}.</p></div></section>
+<section class="sec"><div class="wrap"><h2 class="center">{u['proof2_h']}</h2><ul class="specs">{specs}</ul></div></section>
 {faq_html(c['faq'], u['faq_h'])}
 {('<section class="sec tint"><div class="wrap"><h2 class="center">' + u['related_h'] + '</h2><ul class="grid g3">' + rp + '</ul></div></section>') if rp else ''}
 <section class="sec"><div class="wrap"><h2 class="center">{u['all_apps']}</h2><ul class="chips">{others}</ul></div></section>

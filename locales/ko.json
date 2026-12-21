@@ -133,8 +133,6 @@
   "product.smart-bathroom-package.features.8.text": "세면대 하부장 아래로 휠체어가 들어갈 수 있습니다.",
   "product.smart-bathroom-package.proof.1.label": "설계 콘셉트",
   "product.smart-bathroom-package.proof.1.value": "'미래의 시니어 케어, 스마트한 생활'을 바탕으로 설계했습니다.",
-  "product.smart-bathroom-package.proof.2.label": "8가지 구성, 하나의 설계",
-  "product.smart-bathroom-package.proof.2.value": "2025년 제품 설명서에 함께 수록되어 있습니다.",
   "product.smart-bathroom-package.faq.1.q": "고령친화 스마트 욕실 패키지의 구성은 어떻게 되나요?",
   "product.smart-bathroom-package.faq.1.a": "인체 감지 센서, 따뜻한 고령친화 조명, 스마트 욕실 난방기, 미끄럼 방지 안전손잡이, SOS 비상 호출 버튼, 좌식 샤워기, 기립 보조 장치가 있는 스마트 변기, 휠체어가 아래로 들어갈 수 있는 스마트 욕실장이 포함됩니다. MULAN은 이를 개별 구매품이 아닌 하나의 욕실로 설계합니다.",
   "product.smart-bathroom-package.faq.2.q": "이 패키지는 누구를 위해 설계되었나요?",
@@ -382,5 +380,11 @@
   "product.smart-bathroom-cabinet.faq.3.q": "욕실장만 따로 구매할 수 있나요?",
   "product.smart-bathroom-cabinet.faq.3.a": "WhatsApp +86 136 6003 9128로 MULAN에 문의해 주세요. 이 욕실장은 고령친화 스마트 욕실 패키지의 구성품이며, 프로젝트용으로도 견적해 드립니다.",
   "brand.one_line": "MULAN(沐岚)은 좌식 샤워기부터 전동 기립보조기, 안전손잡이까지 고령친화 욕실 제품을 만들어 유통업체, OEM 브랜드, 돌봄 사업자에게 공급하는 포산 공장입니다.",
-  "brand.markets": "중동과 서아시아에 공급하며, 일본이 새로운 중점 시장입니다."
+  "brand.markets": "중동과 서아시아에 공급하며, 일본이 새로운 중점 시장입니다.",
+  "product.seating-shower.faq.5.q": "좌식 샤워기는 어떤 소재로 만들어졌나요?",
+  "product.seating-shower.faq.5.a": "좌석과 등받이는 ABS, 프레임은 스테인리스강이며 일부에 구리 부품이 사용됩니다.",
+  "product.split-shower.faq.5.q": "분리형 샤워기의 크기는 어떻게 되나요?",
+  "product.split-shower.faq.5.a": "외박스 크기는 82 × 70 × 18 cm입니다.",
+  "product.folding-stool.faq.5.q": "접이식 스툴은 어떤 소재인가요?",
+  "product.folding-stool.faq.5.a": "소재는 ABS와 스테인리스강입니다."
 }
