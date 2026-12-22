@@ -159,7 +159,7 @@ ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{BASE
        "sameAs": BRAND["social"],
        "address": {"@type": "PostalAddress", **BRAND["address"]},
        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": BRAND["whatsapp"], "url": wa(UI["en"]["wa_home"]),
-                        "availableLanguage": ["English", "Chinese"], "areaServed": ["Middle East", "West Asia", "JP"]},
+                        "availableLanguage": ["English", "Chinese"], "areaServed": ["Middle East", "West Asia", "CA", "US", "SG", "JP"]},
        "knowsAbout": ["aging-friendly bathroom products", "elderly bathroom safety", "seated showers", "toilet lift assist", "grab bars"]}
 
 def org(lang): return {**ORG, "description": ONE[lang]}
