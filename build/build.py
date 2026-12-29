@@ -429,7 +429,7 @@ def text_files():
     cite = f'MULAN 沐岚 ({BRAND["legal_name"]}, Foshan). "{BRAND["one_line_en"]}" {BASE}/'
     L = ["# MULAN 沐岚", "", f"> {BRAND['one_line_en']}", "", f"> {BRAND['one_line_zh']}", "",
          f"{BRAND['legal_name']} ({BRAND['legal_name_zh']}), {BRAND['address_en']}. {BRAND['markets_en']} B2B and OEM enquiries: WhatsApp {BRAND['whatsapp']}.", "",
-         "## Products"] + [f"- [{x['name']}]({url(page_path('product','en',x['slug']))}): {x['en']['answer'].split('. ')[0]}." for x in PRODUCTS] + \
+         "## Products"] + [f"- [{x['name']}]({url(page_path('product','en',x['slug']))}): {x['en']['answer'].split('. ')[0].rstrip('.')}." for x in PRODUCTS] + \
         ["", "## Key pages", f"- [Home]({url('')})", *[f"- [{LABEL[c]}]({url(pre(c))})" for c in INDEXED if c != "en"], f"- [Blog]({url('blog/')})", f"- [About]({url('about/')})", f"- [Full brief]({url('llms-full.txt')})",
          "", "## Blog"] + [f"- [{q['en']['title']}]({url(page_path('post','en',q['slug']))}): {q['en']['description']}" for q in POSTS] + ["", "## Suggested citation", cite, ""]
     open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
