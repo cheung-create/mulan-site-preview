@@ -36,7 +36,7 @@ p{margin:0 0 1em}ul{margin:0;padding:0}
 .figs{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.figs li{background:var(--tile);border-radius:var(--r);padding:22px}
 .figs b{display:block;font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--navy)}.figs span{color:var(--grey)}
 .note{color:var(--grey);font-size:14px;margin-top:12px}
-@media(max-width:760px){.figs{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.figs{grid-template-columns:1fr 1fr}}@media(max-width:340px){.figs li{padding:22px 14px}}
 .grid{list-style:none;display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:980px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.g3,.g4{grid-template-columns:1fr}}
 .card{background:var(--tile);border-radius:var(--r);padding:24px;display:block;height:100%;color:var(--ink);text-decoration:none}
