@@ -34,7 +34,7 @@ def main():
     o=ap.parse_args(); root=o.site.rstrip("/"); errs=[]; pages=[]
     for d,_,fs in os.walk(root):
         for f in fs:
-            if f.endswith(".html") and f!="404.html": pages.append(os.path.join(d,f))
+            if f.endswith(".html") and f!="404.html" and not f.startswith("google"): pages.append(os.path.join(d,f))
     for f in ["robots.txt","sitemap.xml","llms.txt","llms-full.txt","ai.txt","feed.xml","site.webmanifest"]:
         if not os.path.exists(os.path.join(root,f)): errs.append(f"missing {f}")
     sm=set()
