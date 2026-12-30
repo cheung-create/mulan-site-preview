@@ -15,6 +15,29 @@ OUT = os.path.join(ROOT, "dist")
 BASE = os.environ.get("SITE_BASE", "https://mulanbath.com").rstrip("/")
 NOINDEX = os.environ.get("NOINDEX", "") not in ("", "0")     # preview builds: keep the whole site out of search
 
+# Google tag: fill in both IDs to switch tracking on. It runs on the real domain only, never on a preview address.
+GA_ID, GTM_ID = "", ""
+def tracking():
+    if not (GA_ID and GTM_ID): return ""
+    return """<!-- Google tag (Tag Manager + Analytics). Runs on mulanbath.com only. No analytics cookies in the EEA, UK and Switzerland until there is a cookie notice -->
+<script>
+if (/^(www\\.)?mulanbath\\.com$/.test(location.hostname) && !window.mlTag) {
+window.mlTag = true;
+window.dataLayer = window.dataLayer || [];
+window.gtag = function(){dataLayer.push(arguments);};
+gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});
+gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('js', new Date());
+var mlGtm = document.createElement('script'); mlGtm.async = true; mlGtm.src = 'https://www.googletagmanager.com/gtm.js?id=%s'; document.head.appendChild(mlGtm);
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+  var h = a.getAttribute('href'), n = /^mailto:/i.test(h) ? 'email_click' : /^https?:\\/\\/(wa\\.me|api\\.whatsapp\\.com)\\//i.test(h) ? 'whatsapp_click' : '';
+  if (n) gtag('event', n, {send_to:'%s', page_language:document.documentElement.lang});
+});
+}
+</script>
+""" % (GTM_ID, GA_ID)
+
 def changed(*paths):
     """Date the given source files last changed, from git (today if edited but not committed)."""
     def git(*args):
@@ -74,7 +97,7 @@ def head(lang, path, title, desc, alt_path, og_img, ld, ogtype="website", kind=N
 <html lang="{HL[lang]}"{hdir}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{tracking()}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="robots" content="{robots(kind, lang)}">
@@ -452,6 +475,7 @@ def text_files():
                "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]},
               open(os.path.join(OUT, "site.webmanifest"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
+    open(os.path.join(OUT, "google1d1a7d49b03a0094.html"), "w", encoding="utf-8").write("google-site-verification: google1d1a7d49b03a0094.html")   # Search Console proof of ownership: keep it
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | MULAN</title><style>body{{font-family:Segoe UI,Arial,sans-serif;background:#EEF3F7;color:#12263D;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:16px}}a{{color:#fff;background:#1F4E7A;padding:12px 22px;border-radius:999px;text-decoration:none}}</style></head><body><main><h1>Page not found</h1><p>The page you are looking for has moved.</p><p><a href="{BASE}/">Go to the home page</a></p></main></body></html>')
 
 def main():
