@@ -16,7 +16,7 @@ BASE = os.environ.get("SITE_BASE", "https://mulanbath.com").rstrip("/")
 NOINDEX = os.environ.get("NOINDEX", "") not in ("", "0")     # preview builds: keep the whole site out of search
 
 # Google tag: fill in both IDs to switch tracking on. It runs on the real domain only, never on a preview address.
-GA_ID, GTM_ID = "", ""
+GA_ID, GTM_ID = "G-EVNFLBSZ43", "GTM-W2D2S3MH"
 def tracking():
     if not (GA_ID and GTM_ID): return ""
     return """<!-- Google tag (Tag Manager + Analytics). Runs on mulanbath.com only. No analytics cookies in the EEA, UK and Switzerland until there is a cookie notice -->
